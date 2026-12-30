@@ -1,18 +1,22 @@
 arches:
   - x86_64
   - aarch64
+context:
+  containerfile:
+    file: Dockerfile.konflux
+    stageName: builder
 contentOrigin:
   repofiles:
     - "./ubi.repo"
     - "./rhelai.repo"
 packages:
-  # Only list packages NOT already in the base image (ubi9/go-toolset already has gcc-c++, libstdc++, etc.)
   # zeromq packages are available from Red Hat Enterprise Linux AI repository
-  # Rust and Cargo are available from UBI repositories (using Rust 1.92 compatible with LLVM 21.1)
-  # llvm-libs and annobin are explicitly listed to ensure version compatibility
+  # Resolve Rust and Cargo against the LLVM already installed in the Go builder.
   - zeromq
   - zeromq-devel
   - rust
   - cargo
   - llvm-libs
   - annobin
+upgradePackages:
+  - python3-urllib3
